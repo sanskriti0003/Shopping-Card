@@ -1,0 +1,214 @@
+{
+	"info": {
+		"_postman_id": "shopping-cart-api",
+		"name": "Shopping Cart API",
+		"description": "API collection for Shopping Cart e-commerce application",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "POST /users - Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"]
+						}
+					}
+				},
+				{
+					"name": "GET /users - List Users",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"]
+						}
+					}
+				},
+				{
+					"name": "POST /users/login - Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/users/login",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users", "login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Items",
+			"item": [
+				{
+					"name": "POST /items - Create Item",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Laptop\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/items",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["items"]
+						}
+					}
+				},
+				{
+					"name": "GET /items - List Items",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/items",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["items"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Carts",
+			"item": [
+				{
+					"name": "POST /carts - Add Items to Cart",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"description": "User token from login"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"item_ids\": [1, 2]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/carts",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["carts"]
+						}
+					}
+				},
+				{
+					"name": "GET /carts - List Carts",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/carts",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["carts"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "POST /orders - Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"description": "User token from login"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cart_id\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/orders",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["orders"]
+						}
+					}
+				},
+				{
+					"name": "GET /orders - List Orders",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/orders",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["orders"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": "your_token_here"
+		}
+	]
+}
+
